@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Berhasil</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Animasi ikon berhasil */
+        .success-icon {
+            width: 145px;
+            height: 145px;
+            background: linear-gradient(135deg, #55df91, #00b96b);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 45px;
+            position: relative;
+            box-shadow: 0 0 35px rgba(0, 200, 110, 0.25);
+
+            transform: scale(0);
+            animation: popUp 0.7s ease forwards;
+        }
+
+        .success-icon::before {
+            content: "";
+            position: absolute;
+            width: 165px;
+            height: 165px;
+            border: 4px solid #b8f5d1;
+            border-radius: 50%;
+            animation: rotateRing 3s linear infinite;
+        }
+
+        .checkmark {
+            width: 65px;
+            height: 35px;
+            border-left: 10px solid white;
+            border-bottom: 10px solid white;
+            transform: rotate(-45deg) scale(0);
+            margin-top: -10px;
+            animation: drawCheck 0.5s ease 0.6s forwards;
+        }
+
+        /* Teks */
+        h1 {
+            color: #07864d;
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 0.8s forwards;
+        }
+
+        p {
+            color: #34495e;
+            font-size: 18px;
+            line-height: 1.6;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 1s forwards;
+        }
+
+        /* Status hadir */
+        .status {
+            margin-top: 40px;
+            width: 100%;
+            max-width: 310px;
+            padding: 22px;
+            border-radius: 25px;
+            background: #effff6;
+            border: 2px solid #b8f5d1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 1.2s forwards;
+        }
+
+        .calendar {
+            font-size: 38px;
+            color: #079653;
+        }
+
+        .status-text {
+            text-align: left;
+            border-left: 2px solid #a5eac4;
+            padding-left: 20px;
+        }
+
+        .status-text span {
+            display: block;
+            color: #526575;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .status-text strong {
+            color: #07864d;
+            font-size: 27px;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 9px;
+            height: 15px;
+            top: -20px;
+            border-radius: 3px;
+            animation: falling linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes popUp {
+            0% {
+                transform: scale(0);
+            }
+            70% {
+                transform: scale(1.15);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes drawCheck {
+            to {
+                transform: rotate(-45deg) scale(1);
+            }
+        }
+
+        @keyframes rotateRing {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes falling {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 400px) {
+            h1 {
+                font-size: 25px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            .success-icon {
+                width: 125px;
+                height: 125px;
+            }
+
+            .success-icon::before {
+                width: 145px;
+                height: 145px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="success-icon">
+            <div class="checkmark"></div>
+        </div>
+
+        <h1>ABSENSI BERHASIL!</h1>
+
+        <p>
+            Kehadiran kamu berhasil dicatat.
+        </p>
+
+        <div class="status">
+            <div class="calendar">▦</div>
+
+            <div class="status-text">
+                <span>Status</span>
+                <strong>HADIR</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Animasi confetti
+        function buatConfetti() {
+            const warna = [
+                "#55df91",
+                "#00b96b",
+                "#b8f5d1",
+                "#8ee8b5",
+                "#a7f3d0"
+            ];
+
+            for (let i = 0; i < 35; i++) {
+                const confetti = document.createElement("div");
+
+                confetti.classList.add("confetti");
+
+                confetti.style.left =
+                    Math.random() * 100 + "vw";
+
+                confetti.style.backgroundColor =
+                    warna[Math.floor(Math.random() * warna.length)];
+
+                confetti.style.animationDuration =
+                    (2 + Math.random() * 3) + "s";
+
+                confetti.style.animationDelay =
+                    (Math.random() * 1.5) + "s";
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 6000);
+            }
+        }
+
+        // Jalankan animasi saat halaman dibuka
+        window.addEventListener("load", function () {
+            buatConfetti();
+        });
+    </script>
+
+</body>
+</html>

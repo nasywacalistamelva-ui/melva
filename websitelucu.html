@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello Firsa! 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;700;800&display=swap');
+
+:root {
+ --bg:#fff3f7;
+ --pink:#ff8eae;
+ --purple:#c6a8ff;
+ --yellow:#ffe38c;
+ --blue:#a6dcff;
+ --green:#a8e8c5;
+ --ink:#59465f;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:var(--bg);
+ color:var(--ink);
+ font-family:'Nunito',sans-serif;
+ transition:.4s;
+ overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer;border:none}
+header{text-align:center;padding:22px}
+.logo{font:700 24px Fredoka;color:#f17ca1}
+
+.hero{
+ background:linear-gradient(135deg,#ffcddd,#e6d5ff,#c9eaff);
+ text-align:center;
+ padding:75px 20px;
+ border-radius:0 0 45px 45px;
+ position:relative;
+ overflow:hidden;
+}
+.hero h1{
+ font:700 clamp(43px,9vw,70px) Fredoka;
+ color:#654e78;
+}
+.hero p{margin:15px auto;max-width:450px;line-height:1.8}
+.btn{
+ background:white;color:#e8759a;
+ padding:13px 23px;border-radius:30px;
+ font-weight:800;margin-top:15px;
+ box-shadow:0 5px 15px #0001;
+ transition:.2s;
+}
+.btn:hover{transform:translateY(-4px) scale(1.04)}
+.decor{position:absolute;font-size:35px;animation:float 3s infinite}
+.a{top:20px;left:9%}.b{right:9%;top:60px}
+.c{bottom:20px;left:15%}.d{right:13%;bottom:25px}
+@keyframes float{50%{transform:translateY(-15px) rotate(15deg)}}
+
+.container{width:min(1000px,92%);margin:auto;padding:35px 0}
+.heading{font:600 27px Fredoka;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.card{
+ padding:23px;border-radius:25px;min-height:180px;
+ box-shadow:0 6px 18px #0000000b;
+ transition:.3s;
+}
+.card:hover{transform:translateY(-5px)}
+.pink{background:#ffe0eb}
+.purple{background:#e8dfff}
+.yellow{background:#fff0c1}
+.blue{background:#d9efff}
+.green{background:#d9f5e5}
+.icon{font-size:38px;margin-bottom:10px}
+.card h3{font:600 22px Fredoka;margin-bottom:8px}
+.card p{font-size:13px;line-height:1.7}
+.card button{
+ background:white;color:#755c7b;
+ padding:10px 17px;border-radius:20px;
+ font-weight:800;margin-top:14px;
+}
+.result{
+ background:#ffffffc9;border-radius:16px;
+ padding:14px;margin-top:14px;
+ font-size:14px;line-height:1.7;
+ min-height:45px;
+}
+.hidden{display:none}
+.center{text-align:center}
+.moods{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.mood{font-size:24px!important;padding:8px 12px!important}
+.mood.active{background:#ffbad0!important;transform:scale(1.12)}
+.section{margin-top:30px}
+.gift{font-size:70px;margin:10px}
+.gift-box{
+ background:linear-gradient(135deg,#ffe5a8,#ffcce1,#e0d3ff);
+ padding:30px;border-radius:30px;
+}
+.option{
+ display:block;width:100%;text-align:left;
+ background:white;color:var(--ink);
+ padding:12px;border-radius:14px;margin-top:8px;
+}
+.option:hover{background:#ffe0eb}
+.reminder{
+ padding:35px 20px;border-radius:30px;
+ background:linear-gradient(135deg,#d9eaff,#ebdcff);
+}
+#catchBtn{background:#ff8eae;color:white}
+.palette{display:flex;justify-content:center;gap:12px;margin:18px;flex-wrap:wrap}
+.color{width:43px;height:43px;border-radius:50%;border:4px solid white}
+footer{background:#ffe2eb;text-align:center;padding:27px;font-size:13px}
+.heart{
+ position:fixed;bottom:-30px;z-index:10;
+ pointer-events:none;animation:rise 4s linear forwards;
+}
+@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+
+#catchArea{
+ position:relative;height:100px;
+ margin-top:10px;
+}
+#catchBtn{position:absolute;left:50%;transform:translateX(-50%)}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">♡ HELLO FIRSA ♡</div>
+ <small>website kecil dengan banyak kejutan</small>
+</header>
+
+<section class="hero">
+ <span class="decor a">🌷</span>
+ <span class="decor b">⭐</span>
+ <span class="decor c">🧸</span>
+ <span class="decor d">💗</span>
+
+ <h1>HELLO FIRSA! 💕</h1>
+ <p>
+ Selamat datang 
+ Ada beberapa hal lucu, pesan rahasia,
+ dan kejutan yang sudah disiapkan khusus.
+ </p>
+ <button class="btn" onclick="masuk()">Yuk, Jelajahi! ✨</button>
+</section>
+
+<main class="container" id="isi">
+
+ <h2 class="heading">🎀 Dunia Kecil Firsa</h2>
+
+ <div class="grid">
+
+  <div class="card pink">
+   <div class="icon">💌</div>
+   <h3>Pesan Rahasia</h3>
+   <p>Ada pesan kecil yang mungkin perlu kamu baca hari ini.</p>
+   <button onclick="pesan()">Buka Pesan</button>
+   <div id="pesanHasil" class="result hidden"></div>
+  </div>
+
+  <div class="card purple">
+   <div class="icon">🌈</div>
+   <h3>Bagaimana Harimu?</h3>
+   <p>Pilih emoji yang menggambarkan perasaanmu sekarang.</p>
+   <div class="moods">
+    <button class="mood" onclick="mood('senang',this)">🥰</button>
+    <button class="mood" onclick="mood('sedih',this)">🥺</button>
+    <button class="mood" onclick="mood('lelah',this)">😴</button>
+    <button class="mood" onclick="mood('semangat',this)">🤩</button>
+    <button class="mood" onclick="mood('kesal',this)">😤</button>
+   </div>
+   <div id="moodHasil" class="result">Jangan lupa makan. ♡</div>
+  </div>
+
+  <div class="card yellow">
+   <div class="icon">🎁</div>
+   <h3>Kotak Kejutan</h3>
+   <p>Coba buka kotaknya. Siapa tahu ada sesuatu yang menarik!</p>
+   <div class="center gift" id="gift">🎁</div>
+   <button onclick="kejutan()">Buka Kotak!</button>
+   <div id="kejutanHasil" class="result hidden"></div>
+  </div>
+
+  <div class="card blue">
+   <div class="icon">🧠</div>
+   <h3>Kuis Mini</h3>
+   <p>Jawab beberapa pertanyaan sederhana. Siap bermain?</p>
+   <button onclick="mulaiKuis()">Mulai Kuis</button>
+   <div id="kuis" class="result hidden"></div>
+  </div>
+
+ </div>
+
+ <section class="section gift-box center">
+  <h2 class="heading">🏃 Tangkap Aku!</h2>
+  <p>Ada tombol yang suka kabur. Coba tangkap kalau bisa!</p>
+  <div id="catchArea">
+   <button class="btn" id="catchBtn" onclick="tertangkap()">Tangkap Aku!</button>
+  </div>
+  <div id="catchResult"></div>
+ </section>
+
+ <section class="section reminder center">
+  <div style="font-size:50px">🌻</div>
+  <h2 class="heading">Remember</h2>
+  <p id="reminder">Firsa,You cantik.lucu Semangat</p>
+  <button class="btn" onclick="pengingat()">Pesan Lainnya ♡</button>
+ </section>
+
+ <section class="section card green center">
+  <div class="icon">🎨</div>
+  <h2 class="heading">Pencampur Warna</h2>
+  <p>Pilih warna favoritmu untuk mengubah tampilan website!</p>
+  <div class="palette">
+   <button class="color" style="background:#fff3f7" onclick="warna('#fff3f7')"></button>
+   <button class="color" style="background:#e8f4ff" onclick="warna('#e8f4ff')"></button>
+   <button class="color" style="background:#f1eaff" onclick="warna('#f1eaff')"></button>
+   <button class="color" style="background:#fff4d9" onclick="warna('#fff4d9')"></button>
+   <button class="color" style="background:#e6f8e9" onclick="warna('#e6f8e9')"></button>
+  </div>
+  <p id="warnaHasil">Warna apa yang kamu suka, Firsa?</p>
+ </section>
+
+ <section class="section center" style="padding:30px 10px">
+  <div style="font-size:48px">🧸💗🌷</div>
+  <h2 class="heading">Sampai di Sini Dulu!</h2>
+  <p>Terima kasih.</p>
+  <p>Jangan lupa bahagia ! ♡</p>
+  <button class="btn" onclick="cinta()">Kirim Banyak Cinta 💗</button>
+ </section>
+
+</main>
+
+<footer>. ♡
+ <br>Specially for Firsa! 🌷
+</footer>
+
+<script>
+function masuk(){
+ document.getElementById('isi').scrollIntoView({behavior:'smooth'});
+}
+
+function pesan(){
+ const daftar=[
+  "Firsa, jangan lupa kalau kamu itu berharga. 💗",
+  "Semoga hari ini ada banyak hal baik yang datang kepadamu!",
+  "Tidak harus sempurna untuk menjadi seseorang yang hebat.",
+  "Terima kasih sudah menjadi bagian dari cerita orang-orang di sekitarmu.",
+  "Kalau hari ini melelahkan, istirahat dulu ya. 🌷",
+  "Tetap jadi diri sendiri, karena itu sudah cukup istimewa."
+ ];
+ tampil('pesanHasil',daftar);
+}
+
+function mood(jenis,tombol){
+ document.querySelectorAll('.mood').forEach(x=>x.classList.remove('active'));
+ tombol.classList.add('active');
+
+ const jawaban={
+  senang:"Wahhh,lucuu! 🥰",
+  sedih:"Tidak apa-apa kalau hari ini belum menyenangkan. Semanagt fir. 💗",
+  lelah:"Saatnya istirahat sebentar.  🧸",
+  semangat:"Hebat. ⭐",
+  kesal:"Tarik napas dulu, Firsa. lalu makan. 🌷"
+ };
+ document.getElementById('moodHasil').textContent=jawaban[jenis];
+}
+
+function kejutan(){
+ const daftar=[
+  "🎉 SURPRISE! Kamu mendapatkan 100 poin kebahagiaan!",
+  "💌 Firsa cantik.",
+  "🌻 Misi hari ini: temukan satu hal kecil yang membuatmu tersenyum.",
+  "🧸 Peluk virtual khusus buat Firsa!",
+  "⭐ Kamu lebih hebat dari yang kamu kira!"
+ ];
+ document.getElementById('gift').textContent='🎀';
+ tampil('kejutanHasil',daftar);
+ confetti();
+}
+
+function tampil(id,daftar){
+ const el=document.getElementById(id);
+ el.classList.remove('hidden');
+ el.textContent=daftar[Math.floor(Math.random()*daftar.length)];
+}
+
+const pertanyaan=[
+ {q:"Kapan kita berteman?",a:["SD","SMP","SMA"],c:0},
+ {q:"Apa yang paling penting dalam pertemanan?",a:["Saling percaya","Saling bersaing","Selalu setuju"],c:0},
+ {q:"Firsa ,huruf depannya apa?",a:["F","I","A"],c:0}
+];
+
+let nomor=0,skor=0;
+
+function mulaiKuis(){
+ nomor=0;skor=0;tampilkanSoal();
+}
+
+function tampilkanSoal(){
+ const el=document.getElementById('kuis');
+ el.classList.remove('hidden');
+
+ if(nomor>=pertanyaan.length){
+  el.innerHTML=`🎉 Kuis selesai!<br>Skormu: ${skor}/${pertanyaan.length}<br>Terima kasih sudah bermain, Firsa!<br><button class="btn" onclick="mulaiKuis()">Main Lagi</button>`;
+  confetti();
+  return;
+ }
+
+ const q=pertanyaan[nomor];
+ el.innerHTML=`<b>Pertanyaan ${nomor+1}/${pertanyaan.length}</b><br><br>${q.q}`;
+ q.a.forEach((jawaban,i)=>{
+  const b=document.createElement('button');
+  b.className='option';
+  b.textContent=jawaban;
+  b.onclick=()=>{
+   if(i===q.c){
+    skor++;
+    el.innerHTML='Benar! Jawaban bagus! 💗';
+   }else{
+    el.innerHTML='Belum tepat, tidak apa-apa! 🌷';
+   }
+   nomor++;
+   const next=document.createElement('button');
+   next.className='btn';
+   next.textContent='Lanjut →';
+   next.onclick=tampilkanSoal;
+   el.appendChild(next);
+  };
+  el.appendChild(b);
+ });
+}
+
+const kalimat=[
+ "Hello .",
+ "Jangan lupa makan.",
+ "Tidak apa-apa berjalan pelan, yang penting tetap melangkah.",
+ "Jangan lupa jajan.",
+ " Firsa oh firsa!"
+];
+
+function pengingat(){
+ document.getElementById('reminder').textContent=
+ kalimat[Math.floor(Math.random()*kalimat.length)];
+}
+
+let tangkap=0;
+const catchBtn=document.getElementById('catchBtn');
+catchBtn.addEventListener('mouseenter',()=>{
+ if(tangkap<3){
+  const area=document.getElementById('catchArea');
+  catchBtn.style.left=Math.random()*(area.clientWidth-110)+'px';
+  catchBtn.style.transform='none';
+ }
+});
+function tertangkap(){
+ tangkap++;
+ if(tangkap>=3){
+  catchBtn.textContent='Kamu Menang! 🎉';
+  document.getElementById('catchResult').textContent='HAHA! Akhirnya berhasil menangkapku, Firsa! 💗';
+  catchBtn.onmouseenter=null;
+  confetti();
+ }else{
+  catchBtn.textContent='Hahaha, coba lagi!';
+ }
+}
+
+function warna(c){
+ document.documentElement.style.setProperty('--bg',c);
+ document.getElementById('warnaHasil').textContent='Warna pilihanmu berhasil dipasang! ✨';
+}
+
+function cinta(){
+ confetti();
+ for(let i=0;i<20;i++)buatHati();
+ alert('Banyak cinta untuk Firsa! 💗🌷');
+}
+
+function buatHati(){
+ const h=document.createElement('div');
+ h.className='heart';
+ h.textContent=['💗','💖','💕','🌸','✨'][Math.floor(Math.random()*5)];
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(15+Math.random()*25)+'px';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),4000);
+}
+
+function confetti(){
+ for(let i=0;i<25;i++)buatHati();
+}
+setInterval(buatHati,1800);
+</script>
+
+</body>
+</html>
